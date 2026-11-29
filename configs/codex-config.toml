@@ -8,4 +8,22 @@ args = ["--profile", "/path/to/your/ReMynd/profile"]
 startup_timeout_sec = 30
 tool_timeout_sec = 120
 default_tools_approval_mode = "approve"
+
+[mcp_servers.remynd.tools.create_custom_app]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.create_snippet]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.custom_apps]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.remove_custom_app_file]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.share_clip]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.write_custom_app_file]
+approval_mode = "prompt"
 # <<< ReMynd <<<

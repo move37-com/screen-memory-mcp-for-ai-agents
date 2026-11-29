@@ -60,12 +60,30 @@ args = ["--profile", "/path/to/your/ReMynd/profile"]
 startup_timeout_sec = 30
 tool_timeout_sec = 120
 default_tools_approval_mode = "approve"
+
+[mcp_servers.remynd.tools.create_custom_app]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.create_snippet]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.custom_apps]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.remove_custom_app_file]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.share_clip]
+approval_mode = "prompt"
+
+[mcp_servers.remynd.tools.write_custom_app_file]
+approval_mode = "prompt"
 # <<< ReMynd <<<
 ```
 
 Do not hand-edit a block ReMynd is already managing; change it in Settings instead. Restart Codex, and the ChatGPT desktop app if you use it.
 
-ReMynd sets `default_tools_approval_mode = "approve"` so Codex doesn't ask before each call.
+ReMynd sets `default_tools_approval_mode = "approve"` so Codex doesn't ask before each read. Tools that publish or write ask first: `share_clip` and `create_snippet` (share links), and the custom app tools (`custom_apps`, `create_custom_app`, `write_custom_app_file`, `remove_custom_app_file`) each get `approval_mode = "prompt"`.
 
 ## Claude Desktop (Mac): `claude_desktop_config.json`
 
